@@ -20,13 +20,19 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
           cache-dependency-glob: "pyproject.toml"
-      - run: uv python install 3.12
+          # Sets UV_PYTHON, which overrides .python-version
+          python-version: ${{ matrix.python-version }}
+      - run: uv python install ${{ matrix.python-version }}
       - run: uv sync --all-extras --dev --frozen
       - run: uv run pytest
       # Also the oldest sqlglot that pyproject.toml allows (keep in sync)
