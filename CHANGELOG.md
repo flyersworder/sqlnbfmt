@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.1] - 2026-12-16
+
+Maintenance release: sqlnbfmt's own code is unchanged from 0.6.0.
+
+### Changed
+
+- Upgraded the locked dependencies used for development and testing, including sqlglot 30.23 → 30.40 (formatting output unchanged across the eval suite). The supported range is still `sqlglot>=25.27.0`
+
 ## [0.6.0] - 2026-10-16
 
 **Upgrading is recommended.** Earlier versions could change what code means: query parameters were rewritten with the postgres, duckdb and bigquery dialects, non-ASCII text could cut a rewrite in the wrong place, f-string fields lost their quotes, and `%sql` line magics deleted the rest of the cell. sqlnbfmt now checks every rewrite and leaves a string unchanged, with a warning, when it can't format it safely.
